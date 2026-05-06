@@ -22,15 +22,6 @@ public class BookCrudTests(ApiFixture fixture)
         // Act
         var response = await _client.PostAsJsonAsync("/books", body, Ct);
 
-        if (response.StatusCode == HttpStatusCode.InternalServerError)
-        {
-            // Читаем текст ошибки целиком
-            var errorDetail = await response.Content.ReadAsStringAsync(Ct);
-            // Если это стандартная страница ошибок ASP.NET, там будет много текста.
-            // Нам нужно найти "Inner Exception" или "SqliteException"
-            throw new Exception($"Server Error 500: {errorDetail}");
-        }
-
         response.StatusCode.Should().Be(HttpStatusCode.OK);
 
         // Assert
