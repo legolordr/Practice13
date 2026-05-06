@@ -1,4 +1,4 @@
-﻿namespace Arch.EFCore;
+﻿namespace Arch.WebApi.Data;
 
 public class Book
 {
